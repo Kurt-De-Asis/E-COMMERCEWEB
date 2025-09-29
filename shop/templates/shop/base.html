@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}OtakuStore{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100 min-h-screen font-sans text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-purple-700 to-pink-600 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center px-6 py-4">
+            <!-- Logo -->
+            <a href="{% url 'home' %}" class="text-2xl font-extrabold tracking-wide text-white drop-shadow-lg">
+                🌸 OtakuStore
+            </a>
+
+            <!-- Links -->
+            <ul class="flex space-x-6 text-white font-semibold">
+                <li><a href="{% url 'product_list' %}" class="hover:text-yellow-300 transition">Shop</a></li>
+                                <li>
+                                    <a href="{% url 'cart_detail' %}" class="hover:text-yellow-300 transition relative">
+                                        Cart 🛒
+                                        {% if cart and cart|length > 0 %}
+                                            <span class="absolute -top-2 -right-4 bg-yellow-400 text-white-800 text-xs font-bold rounded-full px-3 py-0.8 shadow">{{ cart|length }}</span>
+                                        {% endif %}
+                                    </a>
+                                </li>
+                <li><a href="#" class="hover:text-yellow-300 transition">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="bg-gradient-to-r from-pink-200 via-purple-200 to-pink-300 py-12 shadow-inner">
+        <div class="container mx-auto text-center">
+            <h1 class="mb-5 text-4xl md:text-5xl font-extrabold text-purple-800 drop-shadow-lg">
+                ✨ Collect Your Favorite Anime Figures ✨
+            </h1>
+            <p class="text-lg md:text-xl text-gray-700">
+                Find exclusive anime action figures, limited editions, and otaku must-haves!
+            </p>
+            <a href="{% url 'product_list' %}" class="mt-6 inline-block bg-purple-700 hover:bg-purple-800 text-white px-6 py-3 rounded-xl shadow-lg transition">
+                🛒 Start Shopping
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-10">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-purple-700 to-pink-600 text-white text-center py-6 mt-10 shadow-inner">
+        <p class="text-sm">© 2025 OtakuStore. All rights reserved. 🌸</p>
+        <p class="text-xs">Powered by Django + TailwindCSS</p>
+    </footer>
+
+</body>
+{% block extra_js %}{% endblock %}
+</html>
+

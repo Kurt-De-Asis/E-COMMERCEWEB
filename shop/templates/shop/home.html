@@ -1,0 +1,146 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Welcome to OtakuShop{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero min-h-[70vh] bg-cover bg-center rounded-xl shadow-lg"
+     style="background-image: url('https://i.ibb.co/QpM7nHb/anime-figures-banner.jpg');">
+  <div class="hero-overlay bg-opacity-70 bg-gradient-to-r from-purple-700 to-pink-600 shadow-lg"></div>
+  <div class="hero-content text-center text-white">
+    <div class="max-w-xl">
+      <h1 class="mb-5 text-5xl font-bold text-center mx-auto">✨ Collect Your Favorite Anime Figures ✨</h1>
+      <p class="mb-5 text-lg">From Naruto to One Piece to Hunter x Hunter — find rare and premium figures only at OtakuShop.</p>
+      <a href="{% url 'product_list' %}" class="btn bg-gradient-to-r from-pink-500 to-red-500 border-none text-white text-lg px-6">Shop Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- Category Filters -->
+<div class="mt-12">
+  <h2 class="text-3xl font-bold text-center text-purple-700 mb-8">Browse by Category</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+    <a href="?category=naruto" class="card bg-base-200 shadow-lg hover:scale-105 transition-transform">
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Naruto_logo.svg/1280px-Naruto_logo.svg.png" alt="naruto" class="h-32 object-contain p-4"/></figure>
+      <div class="card-body p-2 text-center">
+        <h3 class="font-bold text-pink-600">Naruto</h3>
+      </div>
+    </a>
+    <a href="?category=onepiece" class="card bg-base-200 shadow-lg hover:scale-105 transition-transform">
+      <figure><img src="https://logos-world.net/wp-content/uploads/2021/09/One-Piece-Logo.png" alt="one piece" class="h-32 object-contain p-4"/></figure>
+      <div class="card-body p-2 text-center">
+        <h3 class="font-bold text-blue-600">One Piece</h3>
+      </div>
+    </a>
+    <a href="?category=dragonball" class="card bg-base-200 shadow-lg hover:scale-105 transition-transform">
+      <figure><img src="https://logos-world.net/wp-content/uploads/2021/02/Dragon-Ball-Logo-1996-present.png" alt="dragon ball" class="h-32 object-contain p-4"/></figure>
+      <div class="card-body p-2 text-center">
+        <h3 class="font-bold text-green-600">Dragon Ball</h3>
+      </div>
+    </a>
+    <a href="?category=hunterxhunter" class="card bg-base-200 shadow-lg hover:scale-105 transition-transform">
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Hunter_x_hunter.png" alt="hunter x hunter" class="h-32 object-contain p-4"/></figure>
+      <div class="card-body p-2 text-center">
+        <h3 class="font-bold text-red-600">Hunter x Hunter</h3>
+      </div>
+    </a>
+    <a href="?category=others" class="card bg-base-200 shadow-lg hover:scale-105 transition-transform">
+      <figure><img src="https://img.lazcdn.com/g/p/ebff82c0ea12caba5745a178d03f74ed.jpg_960x960q80.jpg_.webp" alt="Others" class="h-32 object-contain p-4"/></figure>
+      <div class="card-body p-2 text-center">
+        <h3 class="font-bold text-gray-700">Others</h3>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Featured Products -->
+<div class="mt-16">
+  <h2 class="text-3xl font-bold text-center text-purple-700 mb-8">🔥 Featured Figures</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    {% for product in products %}
+    <div class="card bg-base-200 shadow-xl hover:scale-105 transition-transform duration-200">
+        <figure class="bg-white">
+      <div class="relative">
+        {% with slideshow_id='slideshow-'|add:product.id %}
+        <div class="slideshow-container" id="{{ slideshow_id }}">
+          {% with all_images=product.images.all %}
+            {% if all_images|length > 0 %}
+              {% for img in all_images %}
+                <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}" class="product-slide-{{ product.id }} h-64 w-full object-contain p-4" style="display: {% if forloop.first %}block{% else %}none{% endif %};"/>
+              {% endfor %}
+            {% else %}
+              {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-slide-{{ product.id }} h-64 w-full object-contain p-4" style="display: block;"/>
+              {% else %}
+                <img src="https://via.placeholder.com/300x300?text=No+Image" alt="No image available" class="product-slide-{{ product.id }} h-64 w-full object-contain p-4" style="display: block;"/>
+              {% endif %}
+            {% endif %}
+          {% endwith %}
+          <button type="button" class="prev-{{ product.id }} absolute left-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-70 rounded-full px-2 py-1 text-lg font-bold">&#10094;</button>
+          <button type="button" class="next-{{ product.id }} absolute right-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-70 rounded-full px-2 py-1 text-lg font-bold">&#10095;</button>
+        </div>
+        {% endwith %}
+      </div>
+        </figure>
+        <div class="card-body text-center">
+            <h2 class="card-title text-lg font-bold text-purple-700">{{ product.name }}</h2>
+            <p class="text-sm text-gray-499">{{ product.brand }}</p>
+            <p class="font-bold text-xl text-pink-600">₱{{ product.price }}</p>
+            <div class="card-actions justify-center mt-4">
+                <a href="{% url 'cart_add' product.id %}" class="btn bg-gradient-to-r from-purple-600 to-pink-500 border-none">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center col-span-4 text-gray-500">No featured products yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto slideshow on hover for each product card using unique IDs
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.slideshow-container').forEach(function(container) {
+    var id = container.id.replace('slideshow-', '');
+    var slides = container.querySelectorAll('.product-slide-' + id);
+    var current = 0;
+    var interval = null;
+    function showSlide(idx) {
+      slides.forEach(function(slide, i) {
+        slide.style.display = (i === idx) ? 'block' : 'none';
+      });
+    }
+    function startSlideshow() {
+      if (interval) return;
+      interval = setInterval(function() {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+      }, 1200);
+    }
+    function stopSlideshow() {
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+      }
+    }
+    if (slides.length < 2) {
+      return;
+    }
+    showSlide(current);
+    // Attach to closest .card ancestor
+    var card = container.closest('.card');
+    if (card) {
+      card.addEventListener('mouseenter', startSlideshow);
+      card.addEventListener('mouseleave', function() {
+        stopSlideshow();
+        current = 0;
+        showSlide(current);
+      });
+    }
+  });
+});
+</script>
+{% endblock %}
+

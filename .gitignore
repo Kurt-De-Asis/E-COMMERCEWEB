@@ -1,0 +1,16 @@
+irtual environment
+venv/
+
+# Node-related
+node_modules/
+theme/static_src/node_modules/
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+

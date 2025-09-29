@@ -1,0 +1,49 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Order Complete{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center text-center py-16">
+    <h1 class="text-5xl font-extrabold text-purple-700 mb-6 drop-shadow-lg">
+        🎉 Thank You for Your Order! 🎉
+    </h1>
+    <p class="text-lg text-gray-600 mb-10 max-w-2xl">
+        Your order has been successfully placed! ✨  
+        Get ready to add new anime treasures to your collection.  
+        We’ll notify you when your figures are shipped 🚚.
+    </p>
+
+    <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl shadow-xl p-10 mb-10 animate-bounce-slow">
+        <p class="text-2xl font-bold text-pink-600">🛒 Order Confirmed!</p>
+        <p class="mt-2 text-gray-700">Sit tight, your figures are on the way! 🌸</p>
+    </div>
+
+    <a href="/" 
+       class="btn bg-gradient-to-r from-purple-600 to-pink-500 border-none text-white font-bold px-8 py-3 rounded-lg shadow-lg hover:from-purple-700 hover:to-pink-600 transition">
+       ← Continue Shopping
+    </a>
+</div>
+
+<style>
+/* Simple floating confetti effect */
+@keyframes float {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(200px) rotate(360deg); opacity: 0; }
+}
+.confetti {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  font-size: 1.5rem;
+  animation: float 3s linear infinite;
+}
+</style>
+
+<!-- Confetti Emojis -->
+<div class="confetti">🎊</div>
+<div class="confetti" style="left: 40%; animation-delay: .5s;">✨</div>
+<div class="confetti" style="left: 60%; animation-delay: 1s;">🎉</div>
+<div class="confetti" style="left: 30%; animation-delay: 1.5s;">🌸</div>
+<div class="confetti" style="left: 70%; animation-delay: 2s;">💫</div>
+{% endblock %}
+

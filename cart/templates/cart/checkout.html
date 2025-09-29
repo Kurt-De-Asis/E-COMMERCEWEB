@@ -1,0 +1,7 @@
+<h1>Checkout</h1>
+<p>Total: ${{ cart.get_total_price }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Purchase</button>
+</form>
+
